@@ -11,25 +11,25 @@ export default function Objets() {
         srcName={starLight}
         altName="christmas-main-star"
         sizeClassName="w-30 h-30"
-        positionClassName="top-[10%] left-[30%]"
+        initialPosition={{ x: 0.33, y: 0.1 }}
       />
       <Objet
         srcName={wreathOne}
         altName="christmas-wreath"
         sizeClassName="w-30 h-35"
-        positionClassName="top-[10%] right-[27%]"
+        initialPosition={{ x: 0.63, y: 0.1 }}
       />
       <Objet
         srcName={longRibbon}
         altName="christmas-long-ribbon"
         sizeClassName="w-30 h-32"
-        positionClassName="top-[25%] right-[23%]"
+        initialPosition={{ x: 0.23, y: 0.25 }}
       />
       <Objet
         srcName={shortRibbon}
         altName="christmas-short-ribbon"
         sizeClassName="w-25 h-27"
-        positionClassName="top-[40%] right-[18%]"
+        initialPosition={{ x: 0.18, y: 0.4 }}
       />
     </>
   );
