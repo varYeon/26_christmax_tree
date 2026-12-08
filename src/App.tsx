@@ -1,20 +1,29 @@
-import { Play } from "lucide-react";
-import mainTree from "./assets/images/tree.png";
+import BareTree from "./components/BareTree";
+import PlayButton from "./components/PlayButton";
+import Objets from "./components/Objets";
 
 export default function App() {
+  // const [isOpen, setIsOpen] = useState(false);
+
+  // const handlerAddObjet = () => {
+  //   setIsOpen(true);
+  // };
+
   return (
     <main className="relative">
       {/* TODO : 가로모드 */}
-      <div className="flex min-h-screen justify-center items-center">
-        {/* TODO : 이미지 드래그 없애기 */}
-        <img src={mainTree} alt="main-tree" />
-      </div>
-      <button
-        type="button"
-        className="absolute top-[10%] right-[10%] cursor-pointer active:scale-110"
-      >
-        <Play className="h-17 w-17 stroke-olive-600 fill-olive-600 drop-shadow-lg" />
+      <PlayButton />
+      <BareTree />
+      {/* <button className="btn btn-active btn-success absolute top-[18%] right-[10%] cursor-pointer active:scale-110">
+        꾸미기
       </button>
+      <button
+        className="absolute top-[18%] right-[10%] cursor-pointer active:scale-110"
+        onClick={handlerAddObjet}
+      >
+        꾸미기
+      </button> */}
+      <Objets />
     </main>
   );
 }
