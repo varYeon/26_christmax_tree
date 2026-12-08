@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: silk;
+}
 
 :root {
   /* TODO : 다크모드(불끔) 변수 설정 */
