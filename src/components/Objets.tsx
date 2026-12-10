@@ -1,20 +1,24 @@
-import starLight from "../assets/images/starLight.png";
-import wreathOne from "../assets/images/wreathOne.png";
-import longRibbon from "../assets/images/ribbon.png";
-import shortRibbon from "../assets/images/shortRibbon.png";
-import blueOrnaments from "../assets/images/blueOrnaments.png";
-import goldOrnaments from "../assets/images/goldOrnaments.png";
-import redOrnaments from "../assets/images/redOrnaments.png";
-import greenOrnaments from "../assets/images/greenOrnaments.png";
-import whiteOrnaments from "../assets/images/whiteOrnaments.png";
-import candyCane from "../assets/images/candyCane.png";
-import gingleBells from "../assets/images/gingleBells.png";
-import greenThing from "../assets/images/greenThing.png";
-import redSnow from "../assets/images/redSnow.png";
-import whiteSnow from "../assets/images/whiteSnow.png";
+import starLight from "../assets/images/objets/starLight.png";
+import wreathOne from "../assets/images/objets/wreathOne.png";
+import longRibbon from "../assets/images/objets/ribbon.png";
+import shortRibbon from "../assets/images/objets/shortRibbon.png";
+import blueOrnaments from "../assets/images/objets/blueOrnaments.png";
+import goldOrnaments from "../assets/images/objets/goldOrnaments.png";
+import redOrnaments from "../assets/images/objets/redOrnaments.png";
+import greenOrnaments from "../assets/images/objets/greenOrnaments.png";
+import whiteOrnaments from "../assets/images/objets/whiteOrnaments.png";
+import candyCane from "../assets/images/objets/candyCane.png";
+import gingleBells from "../assets/images/objets/gingleBells.png";
+import greenThing from "../assets/images/objets/greenThing.png";
+import redSnow from "../assets/images/objets/redSnow.png";
+import whiteSnow from "../assets/images/objets/whiteSnow.png";
+import treeLightOn from "../assets/images/lights/tree_lights_on.png";
 import Objet from "./Objet";
+import { useState } from "react";
 
 export default function Objets() {
+  const [isLightExpanded, setIsLightExpanded] = useState(false);
+
   return (
     <>
       <Objet
@@ -101,6 +105,16 @@ export default function Objets() {
         sizeClassName="w-30 h-30"
         initialPosition={{ x: 0.73, y: 0.48 }}
       />
+      {/* 조명 부분 */}
+      <Objet
+        srcName={treeLightOn}
+        altName="christmas-tree-light-on"
+        sizeClassName={`w-[697px] h-[1024px] [clip-path:polygon(34%_10%,60%_10%,100%_96%,7%_96%)]
+        ${isLightExpanded ? "scale-100" : "scale-30"}`}
+        initialPosition={{ x: 0.55, y: 0.23 }}
+        onClick={() => setIsLightExpanded(true)}
+      />
+      {/* 위치가 애매해서 작게 뒀다가 누르면 커지게? */}
     </>
   );
 }

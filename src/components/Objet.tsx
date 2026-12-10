@@ -7,6 +7,7 @@ type objetProps = {
   altName: string;
   sizeClassName: string;
   initialPosition: Position;
+  onClick?: () => void;
 };
 
 export default function Objet({
@@ -14,6 +15,7 @@ export default function Objet({
   altName,
   sizeClassName,
   initialPosition,
+  onClick,
 }: objetProps) {
   const [position, setPosition] = useState<Position>(initialPosition);
   const grabRef = useRef<Position | null>(null);
@@ -72,6 +74,7 @@ export default function Objet({
       onPointerDown={handlerPointerDown}
       onPointerMove={handlerPointerMove}
       onLostPointerCapture={handlerLostPointerCapture}
+      onClick={onClick}
     />
   );
 }
