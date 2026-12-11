@@ -114,7 +114,6 @@ export default function Objets() {
         initialPosition={{ x: 0.55, y: 0.23 }}
         onClick={() => setIsLightExpanded(true)}
       />
-      {/* 위치가 애매해서 작게 뒀다가 누르면 커지게? */}
     </>
   );
 }
