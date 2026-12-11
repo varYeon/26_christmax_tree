@@ -1,14 +1,5 @@
 import { useRef, useState, type PointerEvent } from "react";
-
-type Position = { x: number; y: number };
-
-type objetProps = {
-  srcName: string;
-  altName: string;
-  sizeClassName: string;
-  initialPosition: Position;
-  onClick?: () => void;
-};
+import type { objetProps, Position } from "../types";
 
 export default function Objet({
   srcName,
