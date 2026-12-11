@@ -12,7 +12,7 @@ import gingleBells from "../assets/images/objets/gingleBells.png";
 import greenThing from "../assets/images/objets/greenThing.png";
 import redSnow from "../assets/images/objets/redSnow.png";
 import whiteSnow from "../assets/images/objets/whiteSnow.png";
-import treeLightOn from "../assets/images/lights/tree_lights_on.png";
+import treeLightOff from "../assets/images/lights/tree_lights_off.png";
 import treeLightOdd from "../assets/images/lights/tree_lights_odd.png";
 import treeLightEven from "../assets/images/lights/tree_lights_even.png";
 import Objet from "./Objet";
@@ -34,7 +34,7 @@ export default function Objets({ isPlay }: ObjetsProps) {
   }, [isPlay]);
 
   const lightSrc = !isPlay
-    ? treeLightOn
+    ? treeLightOff
     : frame === "odd"
       ? treeLightOdd
       : treeLightEven;
