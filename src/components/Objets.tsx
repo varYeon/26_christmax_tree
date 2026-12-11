@@ -49,6 +49,7 @@ export default function Objets({ isPlay }: ObjetsProps) {
         ${isLightExpanded ? "scale-100" : "scale-30"}`}
         initialPosition={{ x: 0.55, y: 0.23 }}
         onClick={() => setIsLightExpanded(true)}
+        dragDisabled={isPlay}
       />
       {/* 장식 부분 */}
       <Objet
@@ -56,84 +57,98 @@ export default function Objets({ isPlay }: ObjetsProps) {
         altName="christmas-main-star"
         sizeClassName="w-30 h-30"
         initialPosition={{ x: 0.33, y: 0.1 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={wreathOne}
         altName="christmas-wreath"
         sizeClassName="w-30 h-35"
         initialPosition={{ x: 0.63, y: 0.1 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={longRibbon}
         altName="christmas-long-ribbon"
         sizeClassName="w-30 h-32"
         initialPosition={{ x: 0.23, y: 0.25 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={shortRibbon}
         altName="christmas-short-ribbon"
         sizeClassName="w-25 h-27"
         initialPosition={{ x: 0.18, y: 0.4 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={redSnow}
         altName="christmas-red-snow"
         sizeClassName="w-15 h-18"
         initialPosition={{ x: 0.27, y: 0.4 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={whiteSnow}
         altName="christmas-white-snow"
         sizeClassName="w-13 h-15"
         initialPosition={{ x: 0.28, y: 0.46 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={blueOrnaments}
         altName="christmas-blue-ornaments"
         sizeClassName="w-11 h-11"
         initialPosition={{ x: 0.65, y: 0.25 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={goldOrnaments}
         altName="christmas-gold-ornaments"
         sizeClassName="w-11 h-11"
         initialPosition={{ x: 0.68, y: 0.3 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={redOrnaments}
         altName="christmas-red-ornaments"
         sizeClassName="w-12 h-12"
         initialPosition={{ x: 0.7, y: 0.25 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={greenOrnaments}
         altName="christmas-green-ornaments"
         sizeClassName="w-12 h-12"
         initialPosition={{ x: 0.73, y: 0.3 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={whiteOrnaments}
         altName="christmas-white-ornaments"
         sizeClassName="w-9 h-11"
         initialPosition={{ x: 0.71, y: 0.35 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={candyCane}
         altName="christmas-candy-cane"
         sizeClassName="w-20 h-30"
         initialPosition={{ x: 0.7, y: 0.4 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={gingleBells}
         altName="christmas-gingle-bells"
         sizeClassName="w-30 h-30"
         initialPosition={{ x: 0.75, y: 0.4 }}
+        dragDisabled={isPlay}
       />
       <Objet
         srcName={greenThing}
         altName="christmas-green-thing"
         sizeClassName="w-30 h-30"
         initialPosition={{ x: 0.73, y: 0.48 }}
+        dragDisabled={isPlay}
       />
     </>
   );

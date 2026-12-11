@@ -15,4 +15,5 @@ export type objetProps = {
   sizeClassName: string;
   initialPosition: Position;
   onClick?: () => void;
+  dragDisabled?: boolean;
 };
