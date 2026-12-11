@@ -4,8 +4,7 @@
 }
 
 :root {
-  /* TODO : 다크모드(불끔) 변수 설정 */
   --bg-light: #c18a48;
   /* --bg-light: #feb45c; */
-  background-color: var(--bg-light);
+  --bg-dark: #191209;
 }

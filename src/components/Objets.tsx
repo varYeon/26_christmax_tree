@@ -13,14 +13,44 @@ import greenThing from "../assets/images/objets/greenThing.png";
 import redSnow from "../assets/images/objets/redSnow.png";
 import whiteSnow from "../assets/images/objets/whiteSnow.png";
 import treeLightOn from "../assets/images/lights/tree_lights_on.png";
+import treeLightOdd from "../assets/images/lights/tree_lights_odd.png";
+import treeLightEven from "../assets/images/lights/tree_lights_even.png";
 import Objet from "./Objet";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { ObjetsProps } from "../types";
 
-export default function Objets() {
+export default function Objets({ isPlay }: ObjetsProps) {
   const [isLightExpanded, setIsLightExpanded] = useState(false);
+  const [frame, setFrame] = useState<"odd" | "even">("odd");
+
+  useEffect(() => {
+    if (!isPlay) return;
+
+    const timer = window.setInterval(() => {
+      setFrame((prev) => (prev === "odd" ? "even" : "odd"));
+    }, 600);
+
+    return () => window.clearInterval(timer);
+  }, [isPlay]);
+
+  const lightSrc = !isPlay
+    ? treeLightOn
+    : frame === "odd"
+      ? treeLightOdd
+      : treeLightEven;
 
   return (
     <>
+      {/* 조명 부분 */}
+      <Objet
+        srcName={lightSrc}
+        altName="christmas-tree-light-on"
+        sizeClassName={`w-[697px] h-[1024px] [clip-path:polygon(34%_10%,60%_10%,100%_96%,7%_96%)]
+        ${isLightExpanded ? "scale-100" : "scale-30"}`}
+        initialPosition={{ x: 0.55, y: 0.23 }}
+        onClick={() => setIsLightExpanded(true)}
+      />
+      {/* 장식 부분 */}
       <Objet
         srcName={starLight}
         altName="christmas-main-star"
@@ -104,15 +134,6 @@ export default function Objets() {
         altName="christmas-green-thing"
         sizeClassName="w-30 h-30"
         initialPosition={{ x: 0.73, y: 0.48 }}
-      />
-      {/* 조명 부분 */}
-      <Objet
-        srcName={treeLightOn}
-        altName="christmas-tree-light-on"
-        sizeClassName={`w-[697px] h-[1024px] [clip-path:polygon(34%_10%,60%_10%,100%_96%,7%_96%)]
-        ${isLightExpanded ? "scale-100" : "scale-30"}`}
-        initialPosition={{ x: 0.55, y: 0.23 }}
-        onClick={() => setIsLightExpanded(true)}
       />
     </>
   );
