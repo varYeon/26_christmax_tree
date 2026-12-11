@@ -1,19 +1,13 @@
 import { useRef, useState, type PointerEvent } from "react";
-
-type Position = { x: number; y: number };
-
-type objetProps = {
-  srcName: string;
-  altName: string;
-  sizeClassName: string;
-  initialPosition: Position;
-};
+import type { objetProps, Position } from "../types";
 
 export default function Objet({
   srcName,
   altName,
   sizeClassName,
   initialPosition,
+  onClick,
+  dragDisabled,
 }: objetProps) {
   const [position, setPosition] = useState<Position>(initialPosition);
   const grabRef = useRef<Position | null>(null);
@@ -24,6 +18,7 @@ export default function Objet({
   };
 
   const handlerPointerDown = (e: PointerEvent<HTMLImageElement>) => {
+    if (dragDisabled) return;
     if (e.button !== 0 || grabRef.current) return;
 
     const img = e.currentTarget;
@@ -38,6 +33,8 @@ export default function Objet({
   };
 
   const handlerPointerMove = (e: PointerEvent<HTMLImageElement>) => {
+    if (dragDisabled) return;
+
     const grab = grabRef.current;
     const img = e.currentTarget;
 
@@ -67,11 +64,14 @@ export default function Objet({
       src={srcName}
       alt={altName}
       draggable={false}
-      className={`${sizeClassName} absolute ${style} cursor-pointer`}
+      className={`${sizeClassName} absolute ${
+        dragDisabled ? "cursor-default" : "cursor-pointer"
+      }`}
       style={style}
       onPointerDown={handlerPointerDown}
       onPointerMove={handlerPointerMove}
       onLostPointerCapture={handlerLostPointerCapture}
+      onClick={dragDisabled ? undefined : onClick}
     />
   );
 }
